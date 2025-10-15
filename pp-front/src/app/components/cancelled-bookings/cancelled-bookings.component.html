@@ -1,0 +1,30 @@
+<app-navbar></app-navbar>
+    <div class="container">
+      <div class="header">
+        <h2>Cancelled Bookings</h2>
+        <button (click)="goBack()">Back to Dashboard</button>
+      </div>
+
+      <div *ngIf="loading" class="loading">Loading cancelled bookings...</div>
+
+      <div *ngIf="!loading && bookings.length === 0" class="no-bookings">
+        <p>No cancelled bookings found.</p>
+      </div>
+
+      <div *ngIf="!loading && bookings.length > 0" class="bookings-list">
+        <div *ngFor="let booking of bookings" class="booking-card" (click)="viewDetails(booking.id)">
+          <div class="booking-header">
+            <span class="booking-id">Booking #{{booking.id}}</span>
+            <span class="status status-cancelled">{{booking.status}}</span>
+          </div>
+          <div class="booking-info">
+            <p><strong>To:</strong> {{booking.receiverName}}</p>
+            <p><strong>Address:</strong> {{booking.receiverAddress}}</p>
+            <p><strong>Cancelled Date:</strong> {{formatDate(booking.cancelledDate || booking.bookingDate)}}</p>
+            <p><strong>Amount:</strong> ₹{{booking.serviceCost}}</p>
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="error">{{errorMessage}}</div>
+    </div>

@@ -1,0 +1,28 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div *ngIf="!currentUser" class="footer-links">
+      <a (click)="navigate('/login')">Login</a>
+      <a (click)="navigate('/register')">Register</a>
+      <a (click)="navigate('/support')">Support</a>
+    </div>
+
+    <div *ngIf="currentUser?.role === 'CUSTOMER'" class="footer-links">
+      <a (click)="navigate('/dashboard')">Dashboard</a>
+      <a (click)="navigate('/create-booking')">Create Booking</a>
+      <a (click)="navigate('/track-bookings')">Track Bookings</a>
+      <a (click)="navigate('/support')">Support</a>
+    </div>
+
+    <div
+      *ngIf="currentUser?.role === 'ADMIN' || currentUser?.role === 'OFFICER'"
+      class="footer-links"
+    >
+      <a (click)="navigate('/admin-dashboard')">Admin Dashboard</a>
+      <a (click)="navigate('/admin/all-bookings')">All Bookings</a>
+      <a (click)="navigate('/admin/feedbacks')">Feedbacks</a>
+      <a (click)="navigate('/support')">Support</a>
+    </div>
+
+    <p>&copy; 2024 Parcel Pro. All rights reserved.</p>
+  </div>
+</footer>

@@ -1,0 +1,180 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <div class="header">
+    <h2>Create New Booking</h2>
+    <p>Fill in the details below to create your parcel booking</p>
+  </div>
+
+  <div *ngIf="!bookingCreated" class="booking-container">
+    <div class="booking-form">
+      <button (click)="goBack()" class="btn-back">← Back to Dashboard</button>
+
+      <form (ngSubmit)="onSubmit()" #bookingForm="ngForm">
+        <div class="form-section">
+          <h3>Receiver Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Receiver Name</label>
+              <input
+                type="text"
+                name="receiverName"
+                [(ngModel)]="bookingData.receiverName"
+                placeholder="Enter receiver name"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <input
+                type="tel"
+                name="receiverContact"
+                [(ngModel)]="bookingData.receiverContact"
+                placeholder="10-digit mobile number"
+                pattern="[0-9]{10}"
+                required
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Delivery Address</label>
+            <textarea
+              name="receiverAddress"
+              [(ngModel)]="bookingData.receiverAddress"
+              rows="2"
+              placeholder="Enter complete delivery address"
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>PIN Code</label>
+            <input
+              type="text"
+              name="receiverPin"
+              [(ngModel)]="bookingData.receiverPin"
+              placeholder="6-digit PIN code"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Parcel Details</h3>
+          <div class="form-group">
+            <label>Contents Description</label>
+            <textarea
+              name="parcelDescription"
+              [(ngModel)]="bookingData.parcelDescription"
+              rows="2"
+              placeholder="Describe parcel contents"
+              required
+            ></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Weight (grams)</label>
+              <input
+                type="number"
+                name="weightInGrams"
+                [(ngModel)]="bookingData.weightInGrams"
+                (input)="calculatePrice()"
+                placeholder="Weight in grams"
+                min="1"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Delivery Type</label>
+              <select
+                name="deliveryType"
+                [(ngModel)]="bookingData.deliveryType"
+                (change)="calculatePrice()"
+                required
+              >
+                <option value="">Select delivery type</option>
+                <option value="STANDARD" selected>Standard (2-3 days)</option>
+                <option value="EXPRESS">Express (1 day)</option>
+                <option value="SAME_DAY">Same Day</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Packing Preference</label>
+            <select
+              name="packingPreference"
+              [(ngModel)]="bookingData.packingPreference"
+              (change)="calculatePrice()"
+              required
+            >
+              <option value="">Select packing type</option>
+              <option value="BASIC" selected>Basic Packing</option>
+              <option value="PREMIUM">Premium Packing</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" [disabled]="loading" class="btn-create">
+            {{ loading ? "Creating Booking..." : "Create Booking" }}
+          </button>
+        </div>
+      </form>
+
+      <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+    </div>
+
+    <div class="price-card">
+      <h4>Price Breakdown</h4>
+      <div *ngIf="calculatingPrice">
+        <p>Calculating price...</p>
+      </div>
+      <div *ngIf="!priceCalculated && !calculatingPrice">
+        <p>Enter weight, delivery type and packing to see pricing</p>
+      </div>
+      <div *ngIf="priceCalculated && !calculatingPrice">
+        <div class="price-row">
+          <span>Base Rate:</span>
+          <span>₹{{ priceBreakdown.baseRate }}</span>
+        </div>
+        <div class="price-row">
+          <span>Delivery:</span>
+          <span>₹{{ priceBreakdown.deliveryCost }}</span>
+        </div>
+        <div class="price-row">
+          <span>Packing:</span>
+          <span>₹{{ priceBreakdown.packingCost }}</span>
+        </div>
+        <div class="price-row">
+          <span>Weight:</span>
+          <span>₹{{ priceBreakdown.weightCost }}</span>
+        </div>
+        <div class="price-row">
+          <span>Tax:</span>
+          <span>₹{{ priceBreakdown.tax }}</span>
+        </div>
+        <div class="price-row total">
+          <span>Total Amount:</span>
+          <span>₹{{ priceBreakdown.totalCost }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="bookingCreated" class="success-banner">
+    <h3>Booking Created Successfully!</h3>
+    <div class="booking-details">
+      <p><strong>Booking ID:</strong> {{ createdBooking.bookingId }}</p>
+      <p><strong>Service Cost:</strong> ₹{{ createdBooking.serviceCost }}</p>
+      <p><strong>Receiver:</strong> {{ bookingData.receiverName }}</p>
+      <p><strong>Delivery Type:</strong> {{ bookingData.deliveryType }}</p>
+    </div>
+    <div class="actions">
+      <button (click)="goToPayment()" class="btn-primary">
+        Proceed to Payment
+      </button>
+      <button (click)="goToDashboard()" class="btn-secondary">
+        Go to Dashboard
+      </button>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

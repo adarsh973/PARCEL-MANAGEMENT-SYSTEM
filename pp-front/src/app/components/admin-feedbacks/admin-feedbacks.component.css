@@ -1,0 +1,240 @@
+.container {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.header h2 {
+  margin: 0 0 0.5rem 0;
+  color: black;
+  font-size: 2rem;
+}
+
+.header p {
+  color: #666;
+  margin: 0;
+}
+
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.feedback-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.btn-back {
+  background: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 2rem;
+}
+
+.stats-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.stat-card h3 {
+  margin: 0 0 0.5rem 0;
+  color: #666;
+  font-size: 2rem;
+}
+
+.stat-card p {
+  margin: 0;
+  color: black;
+  font-size: 0.9rem;
+}
+
+.feedbacks-table {
+  background: white;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  overflow: hidden;
+}
+
+.feedbacks-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.feedbacks-table th {
+  background: #f8f9fa;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.9rem;
+}
+
+.feedbacks-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: top;
+  font-size: 0.9rem;
+}
+
+.feedbacks-table tr:hover {
+  background: #f8f9fa;
+}
+
+.booking-id {
+  font-weight: 600;
+  color: #007bff;
+}
+
+.customer-name {
+  color: #333;
+  font-weight: 500;
+}
+
+.rating-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stars {
+  display: flex;
+  gap: 0.1rem;
+}
+
+.stars .filled {
+  color: #ffc107;
+  font-size: 1rem;
+}
+
+.stars .empty {
+  color: #e0e0e0;
+  font-size: 1rem;
+}
+
+.rating-text {
+  font-size: 0.8rem;
+  color: #666;
+  font-weight: 600;
+}
+
+.feedback-text {
+  max-width: 300px;
+  line-height: 1.4;
+  color: #333;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.sentiment {
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sentiment.positive {
+  background: #e8f5e8;
+  color: #2e7d32;
+}
+
+.sentiment.neutral {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.sentiment.negative {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.no-feedbacks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+}
+
+.empty-state {
+  text-align: center;
+  background: white;
+  padding: 3rem;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  max-width: 400px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  margin: 0 0 1rem 0;
+  color: black;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #666;
+  line-height: 1.5;
+}
+
+.error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .stats-summary {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .feedbacks-table {
+    overflow-x: auto;
+  }
+  
+  .feedbacks-table th,
+  .feedbacks-table td {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8rem;
+  }
+  
+  .feedback-text {
+    max-width: 200px;
+  }
+}

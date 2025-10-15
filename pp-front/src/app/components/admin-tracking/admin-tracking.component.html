@@ -1,0 +1,49 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <div class="header">
+    <h2>Track Parcel</h2>
+    <button (click)="goBack()">Back to Dashboard</button>
+  </div>
+
+  <div class="tracking-form">
+    <h3>Enter Booking Details</h3>
+    <div class="form-group">
+      <label for="bookingId">Booking ID</label>
+      <input
+        id="bookingId"
+        type="number"
+        [(ngModel)]="bookingId"
+        placeholder="Enter booking ID to track"
+        class="form-input"
+      />
+      <button
+        (click)="trackBooking()"
+        [disabled]="!bookingId || loading"
+        class="track-btn"
+      >
+        {{ loading ? "Tracking..." : "Track Parcel" }}
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="trackingResult" class="tracking-result">
+    <h3>Tracking Information</h3>
+    <div class="tracking-info" (click)="viewDetails(trackingResult.bookingId)">
+      <p><strong>Booking ID:</strong> {{ trackingResult.bookingId }}</p>
+      <p><strong>Customer:</strong> {{ trackingResult.customerName }}</p>
+      <p><strong>Receiver:</strong> {{ trackingResult.receiverName }}</p>
+      <p><strong>Address:</strong> {{ trackingResult.receiverAddress }}</p>
+      <p>
+        <strong>Status:</strong>
+        <span class="status">{{ trackingResult.status }}</span>
+      </p>
+      <p>
+        <strong>Booking Date:</strong>
+        {{ formatDate(trackingResult.bookingDate) }}
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+</div>
+<app-footer></app-footer>

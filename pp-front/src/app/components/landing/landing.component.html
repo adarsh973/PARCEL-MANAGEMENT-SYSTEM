@@ -1,0 +1,35 @@
+<div class="landing">
+    <app-navbar></app-navbar>
+
+    <main class="hero">
+      <div class="hero-content">
+        <h1>Parcel Management System</h1>
+        <p>Fast, reliable, and secure parcel delivery service</p>
+        <div class="hero-actions">
+          <button *ngIf="!currentUser" (click)="goToRegister()" class="btn-primary">Get Started</button>
+          <button *ngIf="!currentUser" (click)="goToLogin()" class="btn-secondary">Login</button>
+          <button *ngIf="currentUser" (click)="goToDashboard()" class="btn-primary">Go to Dashboard</button>
+        </div>
+      </div>
+    </main>
+    
+    <section class="features">
+      <div class="feature">
+        <h3>Fast Delivery</h3>
+        <p>Same-day and express delivery options available.</p>
+      </div>
+      <div class="feature">
+        <h3>Track Parcels</h3>
+        <p>Monitor your parcel status and location updates.</p>
+      </div>
+      <div class="feature">
+        <h3>Secure Service</h3>
+        <p>Safe handling and reliable delivery guarantee.</p>
+      </div>
+      <div class="feature">
+        <h3>Customer Support</h3>
+        <p>Get help when you need it from our support team.</p>
+      </div>
+    </section>
+  </div>
+  <app-footer></app-footer>

@@ -1,0 +1,49 @@
+<app-navbar></app-navbar>
+    <div class="container">
+      <div class="header">
+        <h2>My Bookings</h2>
+        <button (click)="goBack()">Back to Dashboard</button>
+      </div>
+
+      <div *ngIf="loading" class="loading">Loading bookings...</div>
+      
+      <div *ngIf="!loading && bookings.length === 0" class="no-data">
+        No active bookings found.
+      </div>
+
+      <div *ngIf="!loading && bookings.length > 0" class="bookings-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Receiver</th>
+              <th>Delivery Type</th>
+              <th>Status</th>
+              <th>Cost</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let booking of bookings">
+              <td>{{booking.id}}</td>
+              <td>{{booking.receiverName}}</td>
+              <td>{{booking.deliveryType}}</td>
+              <td>
+                <span class="status" [class]="'status-' + booking.status.toLowerCase()">
+                  {{booking.status}}
+                </span>
+              </td>
+              <td>₹{{booking.serviceCost}}</td>
+              <td>{{formatDate(booking.bookingDate)}}</td>
+              <td>
+                <button (click)="viewDetails(booking.id)" class="btn-details">Details</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div *ngIf="errorMessage" class="error">{{errorMessage}}</div>
+    </div>
+    <app-footer></app-footer>

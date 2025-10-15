@@ -1,0 +1,42 @@
+<app-navbar></app-navbar>
+    <div class="container">
+      <div class="form-card">
+        <h2>Customer Registration</h2>
+        <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+          <div class="field">
+            <label>Customer Name (Max 50 characters):</label>
+            <input type="text" name="name" [(ngModel)]="registerData.name" maxlength="50" required>
+          </div>
+          <div class="field">
+            <label>Email:</label>
+            <input type="email" name="email" [(ngModel)]="registerData.email" required>
+          </div>
+          <div class="field">
+            <label>Mobile Number (10 digits):</label>
+            <input type="tel" name="contact" [(ngModel)]="registerData.contact" pattern="[0-9]{10}" required>
+          </div>
+          <div class="field">
+            <label>Address (including ZIP/Postal code):</label>
+            <textarea name="address" [(ngModel)]="registerData.address" rows="3" required></textarea>
+          </div>
+          <div class="field">
+            <label>Password (Max 30 characters):</label>
+            <input type="password" name="password" [(ngModel)]="registerData.password" maxlength="30" required>
+          </div>
+          <div class="field">
+            <label>Confirm Password:</label>
+            <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" maxlength="30" required>
+          </div>
+          <div class="actions">
+            <button type="submit" [disabled]="!registerForm.valid || loading || !passwordsMatch()">
+              {{loading ? 'Registering...' : 'Register'}}
+            </button>
+            <button type="button" (click)="resetForm(registerForm)">Reset</button>
+          </div>
+        </form>
+        <div *ngIf="errorMessage" class="error">{{errorMessage}}</div>
+        <div *ngIf="successMessage" class="success">{{successMessage}}</div>
+        <p class="link">Already have an account? <a (click)="goToLogin()">Login here</a></p>
+      </div>
+    </div>
+    <app-footer></app-footer>

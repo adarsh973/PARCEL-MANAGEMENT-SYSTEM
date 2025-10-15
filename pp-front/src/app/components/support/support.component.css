@@ -1,0 +1,103 @@
+.support {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 3rem 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: black;
+}
+
+.header p {
+  font-size: 1rem;
+  color: #666;
+}
+
+.content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: black;
+}
+
+.contact-info {
+  background: white;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.contact-info p {
+  color: #666;
+  margin: 0.5rem 0;
+  line-height: 1.4;
+}
+
+.office-info {
+  background: white;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.office-info p {
+  color: #666;
+  margin: 0.5rem 0;
+  line-height: 1.4;
+}
+
+.help-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.help-item {
+  background: white;
+  padding: 1.5rem;
+  border: 2px solid #666;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.help-item h3 {
+  color: black;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.help-item p {
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .support {
+    padding: 2rem 1rem;
+  }
+  
+  .header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .help-list {
+    grid-template-columns: 1fr;
+  }
+}

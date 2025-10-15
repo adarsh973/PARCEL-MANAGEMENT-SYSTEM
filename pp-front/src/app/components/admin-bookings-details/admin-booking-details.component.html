@@ -1,0 +1,95 @@
+<app-navbar></app-navbar>
+    
+    <div class="container">
+    <div class="header">
+      <h2>Booking Details (Admin View)</h2>
+      <button (click)="goBack()">Back</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">Loading booking details...</div>
+
+    <div *ngIf="!loading && booking" class="booking-details">
+      <div class="details-card">
+        <h3>Booking Information</h3>
+        <div class="detail-row">
+          <span class="label">Booking ID:</span>
+          <span class="value">{{booking.id}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Status:</span>
+          <span class="value status" [class]="'status-' + booking.status.toLowerCase()">{{booking.status}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Booking Date:</span>
+          <span class="value">{{formatDate(booking.bookingDate)}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Service Cost:</span>
+          <span class="value">₹{{booking.serviceCost}}</span>
+        </div>
+      </div>
+
+      <div class="details-card">
+        <h3>Customer Information</h3>
+        <div class="detail-row">
+          <span class="label">Customer Name:</span>
+          <span class="value">{{booking.customer?.name}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Customer Email:</span>
+          <span class="value">{{booking.customer?.email}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Customer Contact:</span>
+          <span class="value">{{booking.customer?.contact}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Customer Address:</span>
+          <span class="value">{{booking.customer?.address}}</span>
+        </div>
+      </div>
+
+      <div class="details-card">
+        <h3>Receiver Information</h3>
+        <div class="detail-row">
+          <span class="label">Receiver Name:</span>
+          <span class="value">{{booking.receiverName}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Receiver Address:</span>
+          <span class="value">{{booking.receiverAddress}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Receiver PIN:</span>
+          <span class="value">{{booking.receiverPin}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Receiver Contact:</span>
+          <span class="value">{{booking.receiverContact}}</span>
+        </div>
+      </div>
+
+      <div class="details-card">
+        <h3>Parcel Information</h3>
+        <div class="detail-row">
+          <span class="label">Description:</span>
+          <span class="value">{{booking.parcelDescription}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Weight:</span>
+          <span class="value">{{booking.weightInGrams}}g</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Delivery Type:</span>
+          <span class="value">{{booking.deliveryType}}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Packing Preference:</span>
+          <span class="value">{{booking.packingPreference}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error">{{errorMessage}}</div>
+  </div>
+  <app-footer></app-footer>

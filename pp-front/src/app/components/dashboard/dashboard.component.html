@@ -1,0 +1,29 @@
+<app-navbar></app-navbar>
+    <div class="dashboard">
+      <div class="header">
+        <h2>Welcome, {{currentUser?.name}}</h2>
+      </div>
+      
+      <div class="cards">
+        <div class="card" (click)="navigate('/create-booking')">
+          <h3>Create Booking</h3>
+          <p>Book a new parcel delivery</p>
+        </div>
+        
+        <div class="card" (click)="navigate('/track-bookings')">
+          <h3>Track Bookings</h3>
+          <p>View all your bookings</p>
+        </div>
+        
+        <div class="card" (click)="navigate('/previous-bookings')">
+          <h3>Previous Bookings</h3>
+          <p>View delivered bookings history</p>
+        </div>
+        
+        <div class="card" (click)="navigate('/cancelled-bookings')">
+          <h3>Cancelled Bookings</h3>
+          <p>View cancelled bookings</p>
+        </div>
+      </div>
+    </div>
+    <app-footer></app-footer>

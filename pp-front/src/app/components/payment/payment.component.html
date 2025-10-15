@@ -1,0 +1,188 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <div class="header">
+    <h2>Secure Payment</h2>
+    <p>Complete your booking payment securely</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading payment details...</div>
+
+  <div
+    *ngIf="!loading && !paymentSuccess && canMakePayment()"
+    class="payment-layout"
+  >
+    <div class="payment-form">
+      <div class="form-header">
+        <h3>Payment Information</h3>
+        <div class="security-badge">Secure Payment</div>
+      </div>
+
+      <form
+        *ngIf="!errorMessage"
+        (ngSubmit)="processPayment()"
+        #paymentForm="ngForm"
+      >
+        <div class="card-form">
+          <div class="form-group">
+            <label>Card Number</label>
+            <input
+              type="text"
+              [(ngModel)]="paymentData.cardNumber"
+              name="cardNumber"
+              placeholder="1234 5678 9012 3456"
+              maxlength="16"
+              class="card-input"
+              required
+            />
+            <div class="card-icons">
+              <span class="card-icon">💳</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Cardholder Name</label>
+            <input
+              type="text"
+              [(ngModel)]="paymentData.cardholderName"
+              name="cardholderName"
+              placeholder="Enter name as on card"
+              class="form-input"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input
+                type="text"
+                [(ngModel)]="paymentData.expiryDate"
+                name="expiryDate"
+                placeholder="MM/YY"
+                maxlength="5"
+                class="form-input"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input
+                type="password"
+                [(ngModel)]="paymentData.cvv"
+                name="cvv"
+                placeholder="123"
+                maxlength="3"
+                class="form-input"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="confirmation" *ngIf="showConfirmation">
+          <div class="confirm-box">
+            <h4>Confirm Payment</h4>
+            <p>
+              Please confirm your payment of <strong>₹{{ totalAmount }}</strong>
+            </p>
+            <div class="confirm-actions">
+              <button
+                type="button"
+                (click)="confirmPayment()"
+                [disabled]="processing"
+                class="btn-confirm"
+              >
+                <span *ngIf="!processing">Confirm Payment</span>
+                <span *ngIf="processing"> Processing...</span>
+              </button>
+              <button
+                type="button"
+                (click)="cancelConfirmation()"
+                class="btn-cancel"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="processing"
+          class="pay-button"
+          *ngIf="!showConfirmation"
+        >
+          <span *ngIf="!processing"> Pay ₹{{ totalAmount }}</span>
+          <span *ngIf="processing"> Processing Payment...</span>
+        </button>
+      </form>
+
+      <div *ngIf="errorMessage" class="error-message">
+        <div class="error-icon">❌</div>
+        <p>{{ errorMessage }}</p>
+      </div>
+    </div>
+
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="booking-details">
+        <div class="detail-row">
+          <span>Booking ID</span>
+          <span>#{{ bookingId }}</span>
+        </div>
+        <div class="detail-row">
+          <span>Service</span>
+          <span>Parcel Delivery</span>
+        </div>
+        <div class="divider"></div>
+        <div class="detail-row total">
+          <span>Total Amount</span>
+          <span>₹{{ totalAmount }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && !canMakePayment()" class="payment-blocked">
+    <div class="blocked-card">
+      <div class="blocked-icon">⚠️</div>
+      <h3>Payment Not Available</h3>
+      <p *ngIf="bookingStatus === 'PAID'">
+        This booking has already been paid.
+      </p>
+      <p *ngIf="bookingStatus === 'CANCELLED'">
+        This booking has been cancelled.
+      </p>
+      <p *ngIf="bookingStatus === 'DELIVERED'">
+        This booking has already been delivered.
+      </p>
+      <button (click)="goToDashboard()" class="btn-secondary">
+        Go to Dashboard
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="paymentSuccess" class="success-container">
+    <div class="success-card">
+      <div class="success-icon">✅</div>
+      <h3>Payment Successful!</h3>
+      <p>Your payment of ₹{{ totalAmount }} has been processed successfully.</p>
+      <div class="success-details">
+        <p><strong>Payment ID:</strong> {{ paymentResult.paymentId }}</p>
+        <p>
+          <strong>Transaction ID:</strong> {{ paymentResult.transactionId }}
+        </p>
+        <p><strong>Booking ID:</strong> #{{ paymentResult.bookingId }}</p>
+      </div>
+      <div class="success-actions">
+        <button (click)="downloadReceipt()" class="btn-primary">
+          Download Receipt
+        </button>
+        <button (click)="goToDashboard()" class="btn-secondary">
+          Go to Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

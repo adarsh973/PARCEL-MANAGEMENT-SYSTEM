@@ -1,0 +1,234 @@
+<app-navbar></app-navbar>
+<div class="container">
+  <div class="header">
+    <h2>Booking Details</h2>
+    <button (click)="goBack()">Back To Dashboard</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading booking details...</div>
+
+  <div *ngIf="!loading && booking" class="details-card">
+    <div class="section">
+      <h3>Booking Information</h3>
+      <div class="field-row">
+        <div class="field">
+          <label>Booking ID:</label>
+          <span>{{ booking.id }}</span>
+        </div>
+        <div class="field">
+          <label>Status:</label>
+          <span
+            class="status"
+            [class]="'status-' + booking.status.toLowerCase()"
+            >{{ booking.status }}</span
+          >
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Booking Date:</label>
+          <span>{{ formatDate(booking.bookingDate) }}</span>
+        </div>
+        <div class="field">
+          <label>Service Cost:</label>
+          <span>₹{{ booking.serviceCost }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Receiver Details</h3>
+      <div class="field">
+        <label>Receiver Name:</label>
+        <input
+          *ngIf="editMode"
+          type="text"
+          [(ngModel)]="booking.receiverName"
+        />
+        <span *ngIf="!editMode">{{ booking.receiverName }}</span>
+      </div>
+      <div class="field">
+        <label>Receiver Address:</label>
+        <textarea
+          *ngIf="editMode"
+          [(ngModel)]="booking.receiverAddress"
+          rows="2"
+        ></textarea>
+        <span *ngIf="!editMode">{{ booking.receiverAddress }}</span>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>PIN Code:</label>
+          <input
+            *ngIf="editMode"
+            type="text"
+            [(ngModel)]="booking.receiverPin"
+          />
+          <span *ngIf="!editMode">{{ booking.receiverPin }}</span>
+        </div>
+        <div class="field">
+          <label>Mobile:</label>
+          <input
+            *ngIf="editMode"
+            type="tel"
+            [(ngModel)]="booking.receiverContact"
+          />
+          <span *ngIf="!editMode">{{ booking.receiverContact }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Parcel Details</h3>
+      <div class="field">
+        <label>Contents Description:</label>
+        <textarea
+          *ngIf="editMode"
+          [(ngModel)]="booking.parcelDescription"
+          rows="2"
+        ></textarea>
+        <span *ngIf="!editMode">{{ booking.parcelDescription }}</span>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Weight (grams):</label>
+          <span>{{ booking.weightInGrams }}g</span>
+        </div>
+        <div class="field">
+          <label>Delivery Type:</label>
+          <span>{{ booking.deliveryType }}</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>Packing Preference:</label>
+        <span>{{ booking.packingPreference }}</span>
+      </div>
+    </div>
+
+    <div class="section" *ngIf="booking.pickupTime || booking.dropoffTime">
+      <h3>Schedule</h3>
+      <div class="field-row">
+        <div class="field" *ngIf="booking.pickupTime">
+          <label>Pickup Time:</label>
+          <span>{{ formatDateTime(booking.pickupTime) }}</span>
+        </div>
+        <div class="field" *ngIf="booking.dropoffTime">
+          <label>Dropoff Time:</label>
+          <span>{{ formatDateTime(booking.dropoffTime) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" *ngIf="booking.status === 'DELIVERED'">
+      <h3>Feedback</h3>
+      <div
+        *ngIf="!existingFeedback && !showFeedbackForm"
+        class="feedback-prompt"
+      >
+        <p>How was your delivery experience?</p>
+        <button (click)="showFeedbackForm = true" class="btn-feedback">
+          Add Feedback
+        </button>
+      </div>
+
+      <div *ngIf="showFeedbackForm" class="feedback-form">
+        <div class="field">
+          <label>Rating (1-5):</label>
+          <select [(ngModel)]="feedbackData.rating" required>
+            <option value="">Select Rating</option>
+            <option value="1">1 - Poor</option>
+            <option value="2">2 - Fair</option>
+            <option value="3">3 - Good</option>
+            <option value="4">4 - Very Good</option>
+            <option value="5">5 - Excellent</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Feedback Description:</label>
+          <textarea
+            [(ngModel)]="feedbackData.description"
+            rows="3"
+            required
+          ></textarea>
+        </div>
+        <div class="feedback-actions">
+          <button
+            (click)="submitFeedback()"
+            [disabled]="
+              submittingFeedback ||
+              !feedbackData.rating ||
+              !feedbackData.description
+            "
+          >
+            {{ submittingFeedback ? "Submitting..." : "Submit Feedback" }}
+          </button>
+          <button (click)="cancelFeedback()">Cancel</button>
+        </div>
+      </div>
+
+      <div *ngIf="existingFeedback" class="existing-feedback">
+        <div class="feedback-display">
+          <p><strong>Your Rating:</strong> {{ existingFeedback.rating }}/5</p>
+          <p><strong>Your Feedback:</strong></p>
+          <p>{{ existingFeedback.description }}</p>
+          <p>
+            <strong>Submitted:</strong>
+            {{ formatDate(existingFeedback.feedbackDate) }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button
+        *ngIf="!editMode && canEdit()"
+        (click)="toggleEdit()"
+        class="btn-edit"
+      >
+        Edit Details
+      </button>
+      <button
+        *ngIf="editMode"
+        (click)="saveChanges()"
+        [disabled]="saving"
+        class="btn-save"
+      >
+        {{ saving ? "Saving..." : "Save Changes" }}
+      </button>
+      <button *ngIf="editMode" (click)="cancelEdit()" class="btn-cancel">
+        Cancel
+      </button>
+      <button
+        *ngIf="!editMode && canCancelBooking()"
+        (click)="cancelBooking()"
+        [disabled]="cancelling"
+        class="btn-cancel-booking"
+      >
+        {{ cancelling ? "Cancelling..." : "Cancel Booking" }}
+      </button>
+      <button
+        *ngIf="!editMode && booking?.status !== 'CANCELLED' && payment"
+        (click)="printInvoice()"
+        class="btn-invoice"
+      >
+        Print Invoice
+      </button>
+      <button
+        *ngIf="
+          !editMode &&
+          booking?.status !== 'CANCELLED' &&
+          !payment &&
+          !paymentLoading
+        "
+        (click)="goToPayment()"
+        class="btn-payment"
+      >
+        Make Payment
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="success">{{ successMessage }}</div>
+</div>
+<app-footer></app-footer>

@@ -1,0 +1,52 @@
+.dashboard {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.dashboard h2 {
+  margin-bottom: 0.5rem;
+  color: black;
+  font-size: 2rem;
+}
+
+.dashboard p {
+  color: #666;
+  margin-bottom: 3rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.action-card {
+  background: white;
+  padding: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  transition: box-shadow 0.2s ease;
+}
+
+.action-card:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.action-card h3 {
+  color: black;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+}
+
+.action-card p {
+  color: #666;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}

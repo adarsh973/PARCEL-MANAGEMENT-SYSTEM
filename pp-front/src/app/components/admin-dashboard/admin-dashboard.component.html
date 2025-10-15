@@ -1,0 +1,28 @@
+<app-navbar></app-navbar>
+<div class="dashboard">
+  <h2>Admin Control Panel</h2>
+  <p>Manage all parcel operations and customer bookings.</p>
+
+  <div class="actions">
+    <div class="action-card" (click)="navigate('/admin/all-bookings')">
+      <h3>View All Bookings</h3>
+      <p>View and manage all customer bookings</p>
+    </div>
+
+    <div class="action-card" (click)="navigate('/admin/feedbacks')">
+      <h3>View Feedbacks</h3>
+      <p>View all customer feedback and ratings</p>
+    </div>
+
+    <div class="action-card" (click)="navigate('/admin/tracking')">
+      <h3>Track Parcels</h3>
+      <p>Track any parcel in the system</p>
+    </div>
+
+    <div class="action-card" (click)="navigate('/admin/delivery-status')">
+      <h3>Update Delivery Status</h3>
+      <p>Update parcel delivery status</p>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

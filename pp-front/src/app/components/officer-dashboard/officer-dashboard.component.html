@@ -1,0 +1,18 @@
+<app-navbar></app-navbar>
+<div class="dashboard">
+  <h2>Officer Control Panel</h2>
+  <p>Manage all parcel operations and customer bookings.</p>
+
+  <div class="actions">
+    <div class="action-card" (click)="navigate('/admin/tracking')">
+      <h3>Track Parcels</h3>
+      <p>Track any parcel in the system</p>
+    </div>
+
+    <div class="action-card" (click)="navigate('/admin/delivery-status')">
+      <h3>Update Delivery Status</h3>
+      <p>Update parcel delivery status</p>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>
